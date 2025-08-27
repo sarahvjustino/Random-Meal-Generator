@@ -17,60 +17,24 @@
 
     <div class="meal-info">
       <h2 class="meal-name"></h2>
-      <img
-        src=""
-        alt=""
-        class="meal-image"
-      />
+      <img src="" alt="" class="meal-image" />
 
-      <ol class="ingredients">
-      </ol>
+      <ol class="ingredients"></ol>
 
       <p class="instructions"></p>
 
-      <iframe  width="560" 
-        height="315" class="video" src="" title="Meal Recipe" frameborder="0"></iframe>
+      <iframe
+        width="560"
+        height="315"
+        class="video"
+        src=""
+        title="Meal Recipe"
+        frameborder="0"
+      ></iframe>
     </div>
 
     <button class="btn-generate" onclick="generateMeal()">Generate Meal</button>
   </body>
 
-  <script>
-
-    generateMeal();
-
-    async function generateMeal() {
-      const response = await fetch("./includes/functions.php");
-      const data = await response.json();
-      const meal = data.meals[0];
-
-      const mealName = document.querySelector(".meal-name");
-      const mealImage = document.querySelector(".meal-image");
-      const ingredients = document.querySelector(".ingredients");
-      const instructions = document.querySelector(".instructions");
-      const video = document.querySelector(".video");
-
-      let youtubeUrl = meal.strYoutube;
-      let videoId = youtubeUrl.split("v=")[1];
-
-      if(videoId.includes("&")){
-        videoId = videoId.split("&")[0];
-      }
-
-      mealName.innerHTML = meal.strMeal;
-      mealImage.src = meal.strMealThumb;
-      ingredients.innerHTML = list;
-      instructions.innerHTML = meal.strInstructions;
-      video.src = `https://www.youtube.com/embed/${videoId}`
-
-      let list = "";
-      for(let i = 1; i <= 30 ; i++){
-        let ingredient = meal["strIngredient" + i];
-        let measure = meal["strMeasure" + i];
-        if(ingredient){
-          list += `<li>${ingredient} - ${measure}</li>`
-        }
-      }
-    }
-  </script>
+  <script src="js/script.js"></script>
 </html>
